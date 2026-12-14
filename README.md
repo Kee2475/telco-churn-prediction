@@ -1,2 +1,46 @@
 # telco-churn-prediction
 Binary classification project to predict customer churn with data preprocessing, EDA, and model evaluation.
+
+The dataset is the IBM Telco Customer Churn dataset (7,043 customers, 21 columns). Three models are compared: K-Nearest Neighbours, Logistic Regression and Random Forest, each with a baseline and a tuned setting.
+
+## Notebook
+
+All the work is in one notebook: [`notebooks/telco_churn_full.ipynb`](notebooks/telco_churn_full.ipynb)
+
+1. **Setup**: clone the repo and import libraries
+2. **Task 1: Exploratory Data Analysis**: data overview, cleaning, and churn by numeric and categorical features
+3. **Task 2: Preprocessing and Modelling**: stratified split, preprocessing pipeline, baseline models, hyperparameter tuning with GridSearchCV, confusion matrices, ROC curves, feature importance and a SMOTE experiment for KNN
+4. **Results comparison**: all baseline and tuned models compared on Accuracy, Precision, Recall, F1 and ROC-AUC, and the best model saved
+
+## Project structure
+
+```
+data/                 WA_Fn-UseC_-Telco-Customer-Churn.csv
+notebooks/            telco_churn_full.ipynb
+reports/figures/      charts saved by the notebook
+models/               best_random_forest.joblib (tuned Random Forest pipeline)
+requirements.txt      Python dependencies
+```
+
+## How to run
+
+**Google Colab**
+
+1. Open `notebooks/telco_churn_full.ipynb` in Colab (File, Open notebook, GitHub tab, then paste this repo's URL).
+2. Click Runtime, then Run all. The first cell clones this repo and moves into the `notebooks` folder, so the data and output paths work.
+
+**Locally**
+
+```bash
+git clone https://github.com/Kee2475/telco-churn-prediction.git
+cd telco-churn-prediction
+pip install -r requirements.txt
+cd notebooks
+jupyter notebook telco_churn_full.ipynb
+```
+
+When running locally, the first cell skips the Colab clone step, so start Jupyter from the `notebooks` folder as shown above.
+
+## Results
+
+The tuned Random Forest (class_weight="balanced", max_depth=10, min_samples_leaf=10) is the final model, with the best test F1 (0.635), Recall (0.797) and ROC-AUC (0.844). The full comparison table is at the end of the notebook.
